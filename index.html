@@ -16,6 +16,7 @@
       <nav class="header-actions" aria-label="Shopping tools">
         <a class="about-link" href="#about">ABOUT</a>
         <a class="about-link" href="#contact">CONTACT</a>
+        <a class="about-link" href="#share">SHARE</a>
         <button class="icon-button" id="wishlist-toggle" type="button" aria-label="Open wishlist">
           <span aria-hidden="true">♡</span>
           <span class="badge" id="wishlist-count">0</span>
@@ -86,6 +87,21 @@
         <p>Choose a payment method and use its agent number.</p>
         <div class="payment-methods" id="payment-methods"></div>
       </div>
+      <div class="share-panel" id="share">
+        <p class="eyebrow dark">SHARE SANGAOUTFIT</p>
+        <h2>Share this website with friends and family.</h2>
+        <p>Copy or share the public SangaOutfit link.</p>
+        <div class="share-link-row">
+          <input id="website-link" type="text" readonly aria-label="SangaOutfit website link">
+          <button id="copy-link" type="button">Copy link</button>
+        </div>
+        <div class="share-actions">
+          <button id="share-native" type="button">Share</button>
+          <a id="share-whatsapp" target="_blank" rel="noopener" href="#">WhatsApp</a>
+          <a id="share-facebook" target="_blank" rel="noopener" href="#">Facebook</a>
+        </div>
+        <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
@@ -122,6 +138,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261219-final"></script>
+  <script src="script.js?v=20261219-share"></script>
 </body>
 </html>

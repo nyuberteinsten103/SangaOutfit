@@ -220,3 +220,41 @@ renderProducts();
 renderCart();
 renderWishlist();
 renderPaymentMethods();
+
+const publicWebsiteLink = "https://nyuberteinsten103.github.io/SangaOutfit/";
+const linkInput = document.getElementById("website-link");
+linkInput.value = publicWebsiteLink;
+
+document.getElementById("copy-link").addEventListener("click", async () => {
+  const status = document.getElementById("share-status");
+  try {
+    await navigator.clipboard.writeText(publicWebsiteLink);
+    status.textContent = "Website link copied.";
+  } catch {
+    linkInput.select();
+    document.execCommand("copy");
+    status.textContent = "Website link copied.";
+  }
+});
+
+document.getElementById("share-native").addEventListener("click", async () => {
+  const status = document.getElementById("share-status");
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "SangaOutfit",
+        text: "View SangaOutfit clothing and prices.",
+        url: publicWebsiteLink
+      });
+      status.textContent = "Website shared.";
+    } catch (error) {
+      if (error.name !== "AbortError") status.textContent = "Sharing is unavailable.";
+    }
+  } else {
+    status.textContent = "Use Copy link or a social option.";
+  }
+});
+
+const shareText = encodeURIComponent("View SangaOutfit: ");
+document.getElementById("share-whatsapp").href = `https://wa.me/?text=${shareText}${encodeURIComponent(publicWebsiteLink)}`;
+document.getElementById("share-facebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(publicWebsiteLink)}`;
