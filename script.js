@@ -109,15 +109,15 @@ function randomAgentNumber() {
 
 function renderPaymentMethods() {
   const methods = [
-    { name: "M-Pesa", number: randomAgentNumber(), icon: "M", color: "#2e7d32" },
-    { name: "Airtel Money", number: randomAgentNumber(), icon: "A", color: "#d32f2f" },
-    { name: "Mixx by Yas", number: randomAgentNumber(), icon: "Y", color: "#1565c0" },
-    { name: "HaloPesa", number: "12702833", icon: "H", color: "#ef6c00" }
+    { name: "M-Pesa", number: randomAgentNumber(), logo: "assets/m-pesa.png" },
+    { name: "Airtel Money", number: randomAgentNumber(), logo: "assets/airtel-money.png" },
+    { name: "Mixx by Yas", number: randomAgentNumber(), logo: "assets/mixx-by-yas.png" },
+    { name: "HaloPesa", number: "12702833", logo: "assets/halopesa.png" }
   ];
   document.getElementById("payment-methods").innerHTML = methods.map(method => `
     <label class="payment-method">
       <input type="radio" name="payment-method">
-      <span class="payment-icon" style="--payment-color:${method.color}" aria-hidden="true">${method.icon}</span>
+      <img class="payment-logo" src="${method.logo}" alt="${method.name} logo">
       <strong>${method.number}</strong>
       <span class="payment-name">${method.name}</span>
     </label>

@@ -284,16 +284,10 @@ main { background: #fff; }
 .payment-method input { margin: 0; }
 .payment-method strong { letter-spacing: 1px; display: block; }
 .payment-method .payment-name { color: var(--muted); font-size: 13px; }
-.payment-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--payment-color);
-  color: #fff;
-  font-size: 17px;
-  font-weight: 700;
+.payment-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
 }
 
 .modal-open { overflow: hidden; }
