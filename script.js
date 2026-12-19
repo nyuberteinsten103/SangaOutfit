@@ -36,7 +36,7 @@ function renderProducts() {
   );
 
   grid.innerHTML = visible.map(product => `
-    <article class="product-card">
+    <article class="product-card" data-view="${product.id}">
       <div class="product-image-wrap">
         <img src="${product.image}" alt="${product.name}" loading="lazy">
         <button class="wishlist-heart ${wishlist.includes(product.id) ? "active" : ""}" type="button"
@@ -100,7 +100,7 @@ function closeDrawers() {
 }
 
 function randomAgentNumber() {
-  let number = "07";
+  let number = "";
   for (let i = 0; i < 8; i++) {
     number += Math.floor(Math.random() * 10);
   }
@@ -108,18 +108,28 @@ function randomAgentNumber() {
 }
 
 function renderPaymentMethods() {
-  const methods = ["M-Pesa", "Airtel Money", "Mixx by Yas", "HaloPesa"];
+  const methods = [
+    { name: "M-Pesa", number: randomAgentNumber() },
+    { name: "Airtel Money", number: randomAgentNumber() },
+    { name: "Mixx by Yas", number: randomAgentNumber() },
+    { name: "HaloPesa", number: "12702833" }
+  ];
   document.getElementById("payment-methods").innerHTML = methods.map(method => `
-    <div class="payment-method">
-      <strong>${method}</strong>
-      <span>Agent number: ${randomAgentNumber()}</span>
-    </div>
+    <label class="payment-method">
+      <input type="radio" name="payment-method">
+      <strong>${method.number}</strong>
+      <span>${method.name}</span>
+    </label>
   `).join("");
 }
 
 grid.addEventListener("click", event => {
   const cartButton = event.target.closest("[data-cart]");
   const wishlistButton = event.target.closest("[data-wishlist]");
+  if (!cartButton && !wishlistButton) {
+    const card = event.target.closest("[data-view]");
+    if (card) openProductModal(Number(card.dataset.view));
+  }
   if (cartButton) {
     cart.push(Number(cartButton.dataset.cart));
     saveState();
@@ -165,10 +175,47 @@ document.getElementById("wishlist-toggle").addEventListener("click", () => openD
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", closeDrawers));
 document.getElementById("overlay").addEventListener("click", closeDrawers);
 document.getElementById("checkout-button").addEventListener("click", () => {
-  renderPaymentMethods();
-  document.getElementById("payment-panel").hidden = false;
+  document.getElementById("payment-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+let modalProductId = null;
+
+function openProductModal(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+  modalProductId = id;
+  document.getElementById("modal-product-image").src = product.image;
+  document.getElementById("modal-product-image").alt = product.name;
+  document.getElementById("modal-product-category").textContent = product.type || product.category;
+  document.getElementById("modal-product-name").textContent = product.name;
+  document.getElementById("modal-product-price").textContent = money(product.price);
+  document.getElementById("product-modal").classList.add("open");
+  document.getElementById("product-modal").setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+}
+
+function closeProductModal() {
+  document.getElementById("product-modal").classList.remove("open");
+  document.getElementById("product-modal").setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+
+document.getElementById("modal-close").addEventListener("click", closeProductModal);
+document.getElementById("product-modal").addEventListener("click", event => {
+  if (event.target === document.getElementById("product-modal")) closeProductModal();
+});
+document.getElementById("modal-add-cart").addEventListener("click", () => {
+  if (modalProductId === null) return;
+  cart.push(modalProductId);
+  saveState();
+  renderCart();
+  closeProductModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeProductModal();
 });
 
 renderProducts();
 renderCart();
 renderWishlist();
+renderPaymentMethods();

@@ -10,25 +10,40 @@
 <body>
   <header class="site-header">
     <div class="header-row">
-      <a class="brand" href="#" aria-label="SangaOutfit home"><span>Sanga</span>Outfit</a>
+      <a class="brand" href="#" aria-label="SangaOutfit home">
+        <span>Sanga</span>Outfit
+      </a>
       <nav class="header-actions" aria-label="Shopping tools">
         <a class="about-link" href="#about">ABOUT</a>
         <a class="about-link" href="#contact">CONTACT</a>
-        <button class="icon-button" id="wishlist-toggle" type="button" aria-label="Open wishlist"><span aria-hidden="true">♡</span><span class="badge" id="wishlist-count">0</span></button>
-        <button class="icon-button cart-button" id="cart-toggle" type="button" aria-label="Open shopping cart"><span aria-hidden="true">Cart</span><span class="badge" id="cart-count">0</span></button>
+        <button class="icon-button" id="wishlist-toggle" type="button" aria-label="Open wishlist">
+          <span aria-hidden="true">♡</span>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+        <button class="icon-button cart-button" id="cart-toggle" type="button" aria-label="Open shopping cart">
+          <span aria-hidden="true">Cart</span>
+          <span class="badge" id="cart-count">0</span>
+        </button>
       </nav>
     </div>
     <div class="hero">
       <p class="eyebrow">NEW FAMILY COLLECTION</p>
       <h1>Style for every Sanga.</h1>
       <p>Fresh looks for children, men and women.</p>
-      <div class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search clothes..." autocomplete="off"></div>
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input type="search" id="search" placeholder="Search clothes..." autocomplete="off">
+      </div>
     </div>
   </header>
+
   <main>
     <section class="category-section" aria-labelledby="shop-heading">
       <div class="section-heading">
-        <div><p class="eyebrow dark">SHOP THE COLLECTION</p><h2 id="shop-heading">Made for the family</h2></div>
+        <div>
+          <p class="eyebrow dark">SHOP THE COLLECTION</p>
+          <h2 id="shop-heading">Made for the family</h2>
+        </div>
         <div class="categories" id="categories" aria-label="Product categories">
           <button class="category active" type="button" data-category="All">All</button>
           <button class="category" type="button" data-category="Women">Women</button>
@@ -42,6 +57,7 @@
       <div class="product-grid" id="product-grid"></div>
       <p class="empty-state" id="no-results" hidden>No outfits match your search.</p>
     </section>
+
     <section class="about-section" id="about" aria-labelledby="about-heading">
       <p class="eyebrow dark">ABOUT SANGAOUTFIT</p>
       <h2 id="about-heading">Comfortable clothing, fair prices.</h2>
@@ -51,19 +67,52 @@
         <div><strong>Affordable</strong><span>Great style for less</span></div>
         <div><strong>For everyone</strong><span>Family fashion in one place</span></div>
       </div>
-      <div class="contact-details" id="contact"><strong>Contact SangaOutfit</strong><a href="tel:+255636124765">0636124765</a><a href="tel:+255765432110">0765432110</a></div>
+      <div class="contact-details" id="contact">
+        <strong>Contact SangaOutfit</strong>
+        <a href="tel:+255636124765">0636124765</a>
+        <a href="tel:+255765432110">0765432110</a>
+      </div>
+      <div class="payment-panel" id="payment-panel">
+        <h2>Payment methods</h2>
+        <p>Choose a payment method and use its agent number.</p>
+        <div class="payment-methods" id="payment-methods"></div>
+      </div>
     </section>
   </main>
+
   <aside class="drawer" id="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
-    <div class="drawer-header"><h2 id="cart-title">Your cart</h2><button class="close-button" type="button" data-close="cart-drawer" aria-label="Close cart">×</button></div>
+    <div class="drawer-header">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="close-button" type="button" data-close="cart-drawer" aria-label="Close cart">×</button>
+    </div>
     <div class="drawer-items" id="cart-items"></div>
-    <div class="drawer-footer"><div class="total-row"><span>Total</span><strong id="total">TZS 0</strong></div><button class="checkout-button" id="checkout-button" type="button">Proceed to checkout</button><div class="payment-panel" id="payment-panel" hidden><h3>Choose payment method</h3><div id="payment-methods"></div></div></div>
+    <div class="drawer-footer">
+      <div class="total-row"><span>Total</span><strong id="total">TZS 0</strong></div>
+      <button class="checkout-button" id="checkout-button" type="button">Proceed to checkout</button>
+    </div>
   </aside>
+
   <aside class="drawer" id="wishlist-drawer" aria-hidden="true" aria-labelledby="wishlist-title">
-    <div class="drawer-header"><h2 id="wishlist-title">Your wishlist</h2><button class="close-button" type="button" data-close="wishlist-drawer" aria-label="Close wishlist">×</button></div>
+    <div class="drawer-header">
+      <h2 id="wishlist-title">Your wishlist</h2>
+      <button class="close-button" type="button" data-close="wishlist-drawer" aria-label="Close wishlist">×</button>
+    </div>
     <div class="drawer-items" id="wishlist-items"></div>
   </aside>
   <div class="overlay" id="overlay" hidden></div>
+  <div class="product-modal" id="product-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close product view">×</button>
+    <div class="modal-content">
+      <img id="modal-product-image" src="" alt="">
+      <div class="modal-details">
+        <span class="product-meta" id="modal-product-category"></span>
+        <h2 id="modal-product-name"></h2>
+        <strong id="modal-product-price"></strong>
+        <button class="add-button" id="modal-add-cart" type="button">Add to cart</button>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

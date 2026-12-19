@@ -255,6 +255,82 @@ main { background: #fff; }
   text-decoration: none;
 }
 
+.payment-panel {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.payment-panel h2 {
+  margin: 0 0 6px;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.payment-panel > p { color: var(--muted); }
+.payment-methods { display: flex; flex-direction: column; max-width: 520px; gap: 10px; }
+.payment-method {
+  display: grid;
+  grid-template-columns: 20px 120px 1fr;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 13px 14px;
+  background: #fff;
+  cursor: pointer;
+}
+.payment-method input { margin: 0; }
+.payment-method strong { letter-spacing: 1px; }
+.payment-method span { color: var(--muted); }
+
+.modal-open { overflow: hidden; }
+.product-modal {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 20, 18, .94);
+  padding: 24px;
+}
+.product-modal.open { display: flex; }
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 42px;
+}
+.modal-content {
+  display: grid;
+  grid-template-columns: minmax(280px, 520px) minmax(220px, 380px);
+  align-items: center;
+  gap: 42px;
+  max-width: 980px;
+  width: 100%;
+  color: #fff;
+}
+.modal-content img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #fff;
+}
+.modal-details h2 {
+  margin: 8px 0 18px;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+}
+.modal-details > strong { display: block; font-size: 22px; }
+.modal-details .add-button { color: #fff; border-color: #fff; background: transparent; }
+.modal-details .add-button:hover { color: var(--ink); background: #fff; }
+
 .drawer {
   position: fixed;
   z-index: 20;
@@ -309,4 +385,8 @@ main { background: #fff; }
   .about-section h2 { font-size: 34px; }
   .about-benefits { grid-template-columns: 1fr; }
   .about-link { display: none; }
+  .modal-content { grid-template-columns: 1fr; gap: 18px; max-height: 92vh; overflow-y: auto; }
+  .modal-content img { max-height: 55vh; }
+  .modal-details h2 { font-size: 30px; margin-bottom: 8px; }
+  .payment-method { grid-template-columns: 18px 105px 1fr; }
 }
